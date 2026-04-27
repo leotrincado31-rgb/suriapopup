@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURIA Ropa Femenina | @suriapopup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --coral: #FF4B6E;
+            --bordeaux: #C2185B;
+            --coral-light: #FF8FA3;
+            --bg: #FFF5F7;
+            --bg-warm: #FFF0F3;
+            --bg-dark: #1A000E;
+            --text-dark: #2D001A;
+            --text-medium: #6B1E3A;
+            --text-light: #A05070;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(135deg, #FF4B6E 0%, #C2185B 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #FF4B6E #FFF5F7;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FFF5F7; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#FF4B6E, #C2185B); border-radius: 3px; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(255, 245, 247, 0.93);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 1px 20px rgba(194, 24, 91, 0.1);
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--coral); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--gradient) !important;
+            color: white !important;
+            padding: 0.6rem 1.6rem;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s !important;
+            -webkit-text-fill-color: white !important;
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,75,110,0.35) !important; }
+        .nav-cta::after { display: none !important; }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -40%; right: -15%;
+            width: 75vw; height: 75vw;
+            background: radial-gradient(circle, rgba(255,143,163,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: -25%; left: -8%;
+            width: 45vw; height: 45vw;
+            background: radial-gradient(circle, rgba(194,24,91,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-content { flex: 1; max-width: 560px; z-index: 1; }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,75,110,0.1);
+            color: var(--coral);
+            border: 1px solid rgba(255,75,110,0.25);
+            padding: 0.4rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5.5vw, 5rem);
+            line-height: 1.1;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+        .hero-title em {
+            font-style: italic;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 2.5rem;
+            max-width: 460px;
+            line-height: 1.8;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 0.9rem 2.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none; cursor: pointer;
+            display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,75,110,0.4); }
+        .btn-outline {
+            background: transparent;
+            color: var(--coral);
+            padding: 0.9rem 2.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: 2px solid var(--coral);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-outline:hover { background: var(--coral); color: white; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,75,110,0.3); }
+
+        /* ── IG CARD ── */
+        .ig-card-wrapper { flex: 0 0 auto; margin-left: 5rem; z-index: 1; }
+        .ig-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2.2rem;
+            width: 330px;
+            box-shadow: 0 24px 64px rgba(194,24,91,0.14), 0 8px 24px rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        .ig-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient);
+        }
+        .ig-card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.3rem; }
+        .ig-avatar-ring {
+            width: 74px; height: 74px;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(#FF4B6E, #FF8FA3, #C2185B, #FF4B6E);
+            animation: spin-ring 4s linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes spin-ring {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+        .ig-avatar {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFF0F3, #FFD6E0);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: var(--bordeaux);
+            overflow: hidden;
+        }
+        .ig-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .ig-name-block { flex: 1; min-width: 0; }
+        .ig-name {
+            display: flex; align-items: center; gap: 0.4rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700; font-size: 1rem;
+            color: var(--text-dark); margin-bottom: 0.25rem;
+        }
+        .ig-verified {
+            width: 18px; height: 18px;
+            background: linear-gradient(135deg, #4facfe, #00b4d8);
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(79,172,254,0.45);
+        }
+        .ig-verified svg { width: 10px; height: 10px; }
+        .ig-handle { font-size: 0.78rem; color: var(--text-light); text-decoration: none; }
+        .ig-handle:hover { color: var(--coral); }
+        .ig-category { font-size: 0.72rem; color: var(--bordeaux); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 0.2rem; }
+        .ig-bio {
+            font-size: 0.84rem; color: var(--text-medium); line-height: 1.65;
+            margin-bottom: 1.2rem;
+            padding: 0.9rem 1rem;
+            background: var(--bg-warm);
+            border-radius: 12px;
+            border-left: 3px solid var(--coral);
+        }
+        .ig-actions { display: flex; gap: 0.6rem; margin-bottom: 1.2rem; }
+        .ig-btn {
+            flex: 1; padding: 0.55rem; border-radius: 9px;
+            font-size: 0.77rem; font-weight: 700;
+            text-align: center; text-decoration: none;
+            transition: all 0.3s; cursor: pointer; border: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .ig-btn-primary { background: var(--gradient); color: white; }
+        .ig-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+        .ig-btn-secondary { background: var(--bg-warm); color: var(--text-dark); border: 1px solid rgba(194,24,91,0.18); }
+        .ig-btn-secondary:hover { border-color: var(--coral); color: var(--coral); }
+        .ig-mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; border-radius: 14px; overflow: hidden; }
+        .ig-mini-post { aspect-ratio: 1; overflow: hidden; position: relative; }
+        .ig-mini-post img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .ig-mini-post:hover img { transform: scale(1.1); }
+        .ig-mini-placeholder {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        /* ── SOBRE ── */
+        #sobre { padding: 7rem 4rem; background: white; }
+        .section-label {
+            display: block; font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--coral); margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            color: var(--text-dark); line-height: 1.2; margin-bottom: 1.5rem;
+        }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .about-text p { color: var(--text-medium); margin-bottom: 1.2rem; font-size: 0.95rem; line-height: 1.85; }
+        .about-tags { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+        .tag {
+            background: rgba(255,75,110,0.07);
+            color: var(--bordeaux);
+            border: 1px solid rgba(194,24,91,0.18);
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px; font-size: 0.77rem; font-weight: 600; letter-spacing: 0.5px;
+        }
+        .about-card {
+            background: var(--bg-warm); border-radius: 28px; padding: 3rem;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .about-card::before {
+            content: '♀';
+            position: absolute; font-size: 14rem; opacity: 0.035;
+            color: var(--bordeaux);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .about-icon { font-size: 4rem; margin-bottom: 1.2rem; }
+        .about-card h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--text-dark); margin-bottom: 0.8rem; }
+        .about-card p { color: var(--text-medium); font-size: 0.9rem; line-height: 1.7; }
+
+        /* ── GALERÍA ── */
+        #galeria { padding: 7rem 4rem; background: var(--bg); }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-header p { color: var(--text-medium); max-width: 500px; margin: 1rem auto 0; font-size: 0.95rem; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 1020px; margin: 0 auto;
+        }
+        .gallery-item {
+            aspect-ratio: 1; border-radius: 18px; overflow: hidden;
+            position: relative; cursor: pointer;
+        }
+        .gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.07); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(194,24,91,0.65), transparent);
+            opacity: 0; transition: opacity 0.3s;
+            display: flex; align-items: flex-end; padding: 1.5rem;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay span { color: white; font-size: 0.84rem; font-weight: 700; }
+        .gallery-placeholder {
+            width: 100%; height: 100%; min-height: 180px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: white; gap: 0.6rem;
+        }
+        .gallery-placeholder svg { width: 2rem; height: 2rem; opacity: 0.85; }
+        .gallery-placeholder span { font-size: 0.72rem; opacity: 0.85; font-weight: 600; }
+        .gallery-cta { text-align: center; margin-top: 3rem; }
+
+        /* ── PARALLAX BANNER ── */
+        .parallax-banner {
+            padding: 6rem 4rem; text-align: center;
+            background: var(--gradient);
+            position: relative; overflow: hidden; color: white;
+        }
+        .parallax-banner::before {
+            content: '';
+            position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255,255,255,0.13) 0%, transparent 65%);
+            border-radius: 50%;
+        }
+        .parallax-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1rem; position: relative;
+        }
+        .parallax-banner p { font-size: 1.05rem; opacity: 0.88; max-width: 500px; margin: 0 auto 2.2rem; position: relative; }
+        .btn-white {
+            background: white; color: var(--bordeaux);
+            padding: 1rem 2.8rem; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 0.9rem;
+            transition: all 0.3s; display: inline-block; position: relative;
+        }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.22); }
+
+        /* ── COLECCIÓN ── */
+        #coleccion { padding: 7rem 4rem; background: var(--bg-dark); }
+        #coleccion .section-label { color: var(--coral-light); }
+        #coleccion .section-title { color: white; }
+        .coleccion-inner { max-width: 1100px; margin: 0 auto; }
+        .coleccion-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+        .coleccion-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,75,110,0.18);
+            border-radius: 22px; padding: 2.5rem 2rem;
+            transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .coleccion-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: var(--gradient); transform: scaleX(0); transition: transform 0.4s;
+        }
+        .coleccion-card:hover { background: rgba(255,75,110,0.08); border-color: rgba(255,75,110,0.45); transform: translateY(-6px); }
+        .coleccion-card:hover::before { transform: scaleX(1); }
+        .coleccion-icon { font-size: 2.6rem; margin-bottom: 1.2rem; }
+        .coleccion-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 0.8rem; }
+        .coleccion-card p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.65; }
+
+        /* ── COMENTARIOS ── */
+        #comentarios { padding: 7rem 4rem; background: white; }
+        .comentarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+        .comentario-card {
+            background: var(--bg-warm);
+            border-radius: 22px;
+            padding: 1.8rem;
+            border: 1px solid rgba(194,24,91,0.1);
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .comentario-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(194,24,91,0.12);
+        }
+        .comentario-card::before {
+            content: '❝';
+            position: absolute;
+            top: -0.5rem; left: 1.5rem;
+            font-size: 3rem;
+            color: var(--coral);
+            opacity: 0.25;
+            line-height: 1;
+            font-family: serif;
+        }
+        .comentario-ig-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .comentario-avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 0.9rem; font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comentario-user { font-weight: 700; font-size: 0.88rem; color: var(--text-dark); }
+        .comentario-handle { font-size: 0.75rem; color: var(--text-light); }
+        .comentario-ig-badge {
+            margin-left: auto;
+            display: flex; align-items: center; gap: 0.3rem;
+            font-size: 0.7rem; color: var(--text-light); font-weight: 600;
+        }
+        .comentario-ig-badge svg { width: 14px; height: 14px; }
+        .comentario-texto {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+            font-style: italic;
+        }
+        .comentario-likes {
+            display: flex; align-items: center; gap: 0.4rem;
+            margin-top: 1rem;
+            font-size: 0.78rem; color: var(--text-light); font-weight: 600;
+        }
+
+        /* ── CONTACTO ── */
+        #contacto { padding: 7rem 4rem; background: var(--bg-warm); }
+        .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+        .contacto-info h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--text-dark); margin-bottom: 1rem; line-height: 1.2; }
+        .contacto-info > p { color: var(--text-medium); margin-bottom: 2rem; line-height: 1.75; }
+        .contacto-links { display: flex; flex-direction: column; gap: 1rem; }
+        .contacto-link {
+            display: flex; align-items: center; gap: 1rem;
+            text-decoration: none; color: var(--text-dark);
+            padding: 1rem 1.5rem;
+            background: white; border-radius: 16px;
+            border: 1px solid rgba(194,24,91,0.12);
+            transition: all 0.3s; font-weight: 500; font-size: 0.9rem;
+        }
+        .contacto-link:hover { border-color: var(--coral); transform: translateX(6px); box-shadow: 0 4px 16px rgba(255,75,110,0.15); }
+        .link-icon {
+            width: 42px; height: 42px; border-radius: 11px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 1.2rem;
+        }
+        .contacto-form {
+            background: white; border-radius: 28px; padding: 2.8rem;
+            box-shadow: 0 8px 36px rgba(194,24,91,0.09);
+        }
+        .contacto-form h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--text-dark); margin-bottom: 1.8rem; }
+        .form-group { margin-bottom: 1.4rem; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; color: var(--text-medium); margin-bottom: 0.5rem; text-transform: uppercase; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.9rem 1.2rem;
+            border: 1.5px solid rgba(194,24,91,0.15);
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+            color: var(--text-dark); background: var(--bg);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none; resize: none;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 4px rgba(255,75,110,0.1);
+        }
+        .form-group textarea { height: 120px; }
+
+        /* ── FOOTER ── */
+        footer { background: var(--bg-dark); color: white; padding: 3.5rem 4rem 2rem; }
+        .footer-top {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            margin-bottom: 1.5rem;
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .footer-nav { display: flex; gap: 2rem; list-style: none; }
+        .footer-nav a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.84rem; transition: color 0.3s; }
+        .footer-nav a:hover { color: var(--coral); }
+        .footer-social { display: flex; gap: 0.8rem; }
+        .social-btn {
+            width: 42px; height: 42px; border-radius: 11px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        .social-btn:hover { background: var(--gradient); border-color: transparent; transform: translateY(-3px); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+        .footer-ig { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+        .footer-ig a { color: var(--coral-light); text-decoration: none; }
+
+        /* ── REVEAL ANIMATIONS ── */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-35px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(35px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+        .stagger > * { opacity: 0; transform: translateY(22px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.08s; }
+        .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.18s; }
+        .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.28s; }
+        .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.38s; }
+        .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.48s; }
+        .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.58s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            nav { padding: 1.2rem 2rem; }
+            #hero { padding: 8rem 2rem 4rem; flex-direction: column; text-align: center; }
+            .hero-content { max-width: 100%; }
+            .hero-buttons { justify-content: center; }
+            .ig-card-wrapper { margin-left: 0; margin-top: 3rem; }
+            .about-grid, .contacto-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .gallery-grid { grid-template-columns: repeat(2,1fr); }
+            .gallery-item:first-child { grid-column: span 1; grid-row: span 1; }
+            .coleccion-grid { grid-template-columns: repeat(2,1fr); }
+            #sobre, #galeria, #coleccion, #contacto { padding: 5rem 2rem; }
+            .parallax-banner { padding: 5rem 2rem; }
+            footer { padding: 2.5rem 2rem 1.5rem; }
+        }
+        @media (max-width: 640px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .ig-card { width: 100%; max-width: 340px; }
+            .gallery-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+            .coleccion-grid { grid-template-columns: 1fr; }
+            .footer-top { flex-direction: column; text-align: center; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+    <a href="#hero" class="nav-logo">SURIA</a>
+    <ul class="nav-links">
+        <li><a href="#sobre">Nosotras</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#coleccion">Colección</a></li>
+        <li><a href="#comentarios">Reseñas</a></li>
+        <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+    <div class="hero-content">
+        <span class="hero-tag">✨ Moda Femenina Online</span>
+        <h1 class="hero-title">
+            Tu estilo,<br>
+            tu <em>esencia</em>
+        </h1>
+        <p class="hero-subtitle">
+            Ropa femenina pensada para mujeres reales. Encontrá piezas que te hagan sentir segura, elegante y vos misma — desde la comodidad de tu casa.
+        </p>
+        <div class="hero-buttons">
+            <a href="https://www.instagram.com/suriapopup/" target="_blank" class="btn-primary">Ver en Instagram</a>
+            <a href="#galeria" class="btn-outline">Explorar galería</a>
+        </div>
+    </div>
+
+    <div class="ig-card-wrapper">
+        <div class="ig-card">
+            <div class="ig-card-header">
+                <div class="ig-avatar-ring">
+                    <div class="ig-avatar" id="ig-avatar-inner">
+                        <img src="assets/instagram/profile.jpg" alt="SURIA" id="profile-img">
+                        <span id="profile-initials" style="display:none;">SR</span>
+                    </div>
+                </div>
+                <div class="ig-name-block">
+                    <div class="ig-name">
+                        SURIA
+                        <span class="ig-verified">
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                    </div>
+                    <a href="https://www.instagram.com/suriapopup/" target="_blank" class="ig-handle">@suriapopup</a>
+                    <div class="ig-category">👗 Ropa Femenina Online</div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:0;margin-bottom:1.2rem;background:var(--bg-warm);border-radius:12px;overflow:hidden;">
+                <div style="flex:1;text-align:center;padding:0.8rem 0.5rem;">
+                    <span style="display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--text-dark);">284</span>
+                    <span style="font-size:0.68rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Posts</span>
+                </div>
+                <div style="flex:1;text-align:center;padding:0.8rem 0.5rem;border-left:1px solid rgba(194,24,91,0.12);border-right:1px solid rgba(194,24,91,0.12);">
+                    <span style="display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">868</span>
+                    <span style="font-size:0.68rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Seguidores</span>
+                </div>
+                <div style="flex:1;text-align:center;padding:0.8rem 0.5rem;">
+                    <span style="display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--text-dark);">99</span>
+                    <span style="font-size:0.68rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Siguiendo</span>
+                </div>
+            </div>
+
+            <div class="ig-bio">
+                Tienda online de ropa femenina. Moda para mujeres que saben lo que quieren. 💕
+            </div>
+
+            <div class="ig-actions">
+                <a href="mailto:Lucianatoledo18@gmail.com" class="ig-btn ig-btn-primary">Contactar</a>
+                <a href="https://www.instagram.com/suriapopup/" target="_blank" class="ig-btn ig-btn-secondary">Ver perfil</a>
+            </div>
+
+            <div class="ig-mini-grid" id="mini-grid"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SOBRE ── -->
+<section id="sobre">
+    <div class="about-grid">
+        <div class="about-text reveal-left">
+            <span class="section-label">Nuestra historia</span>
+            <h2 class="section-title">Ropa que te<br><em style="font-style:italic;color:var(--coral);">habla a vos</em></h2>
+            <p>En SURIA creemos que la moda no tiene que ser complicada. Cada prenda está elegida con cuidado para que te sientas cómoda, segura y bella sin importar la ocasión.</p>
+            <p>Somos una tienda online pensada para la mujer de hoy — la que trabaja, sueña, se cuida y quiere verse increíble sin sacrificar comodidad ni personalidad.</p>
+            <p>Encontrá tu estilo en nuestra selección de ropa femenina, pensada para mujeres con carácter y actitud.</p>
+            <div class="about-tags">
+                <span class="tag">👗 Ropa Femenina</span>
+                <span class="tag">🛍️ Tienda Online</span>
+                <span class="tag">💕 Moda Accesible</span>
+                <span class="tag">✨ Estilo Propio</span>
+                <span class="tag">📦 Envíos</span>
+                <span class="tag">💜 Calidad</span>
+            </div>
+        </div>
+        <div class="about-visual reveal-right">
+            <div class="about-card">
+                <div class="about-icon">💜</div>
+                <h3>Moda con identidad</h3>
+                <p>Piezas seleccionadas para mujeres que quieren expresarse a través de su forma de vestir. Cada look cuenta una historia. Cada prenda es una declaración.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── GALERÍA ── -->
+<section id="galeria">
+    <div class="section-header reveal">
+        <span class="section-label">Instagram · @suriapopup</span>
+        <h2 class="section-title">Galería de<br><em style="font-style:italic;color:var(--coral);">looks</em></h2>
+        <p>Descubrí nuestras prendas tal y como quedan. Seguinos en Instagram para ver las novedades primero.</p>
+    </div>
+    <div class="gallery-grid stagger" id="gallery-grid"></div>
+    <div class="gallery-cta reveal">
+        <a href="https://www.instagram.com/suriapopup/" target="_blank" class="btn-primary">Ver más en Instagram →</a>
+    </div>
+</section>
+
+<!-- ── PARALLAX BANNER ── -->
+<div class="parallax-banner">
+    <h2>¿Lista para renovar tu armario?</h2>
+    <p>Seguinos en Instagram y sé la primera en enterarte de las nuevas llegadas y ofertas exclusivas.</p>
+    <a href="https://www.instagram.com/suriapopup/" target="_blank" class="btn-white">@suriapopup en Instagram</a>
+</div>
+
+<!-- ── COLECCIÓN ── -->
+<section id="coleccion">
+    <div class="coleccion-inner">
+        <div class="section-header reveal">
+            <span class="section-label" style="color:var(--coral-light);">Lo que encontrarás</span>
+            <h2 class="section-title" style="color:white;">Nuestra<br><em style="font-style:italic;color:var(--coral-light);">colección</em></h2>
+        </div>
+        <div class="coleccion-grid stagger">
+            <div class="coleccion-card">
+                <div class="coleccion-icon">👗</div>
+                <h3>Vestidos & Faldas</h3>
+                <p>Piezas que te harán sentir femenina y elegante en cualquier ocasión. Para el día a día y para brillar en los momentos especiales.</p>
+            </div>
+            <div class="coleccion-card">
+                <div class="coleccion-icon">👚</div>
+                <h3>Tops & Blusas</h3>
+                <p>Los básicos que nunca fallan y las piezas especiales que marcan la diferencia en tu look. Versátiles, cómodos y con onda.</p>
+            </div>
+            <div class="coleccion-card">
+                <div class="coleccion-icon">👖</div>
+                <h3>Pantalones & Jeans</h3>
+                <p>Cortes que favorecen, telas que cuidan. Comodidad sin sacrificar el estilo que te merecés en cada jornada.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── COMENTARIOS ── -->
+<section id="comentarios">
+    <div class="section-header reveal">
+        <span class="section-label">Comentarios reales · Instagram</span>
+        <h2 class="section-title">Lo que dicen<br><em style="font-style:italic;color:var(--coral);">nuestras seguidoras</em></h2>
+        <p style="color:var(--text-medium);max-width:500px;margin:1rem auto 0;font-size:0.95rem;">Comentarios reales de las chicas que nos siguen en Instagram 💕</p>
+    </div>
+
+    <div class="comentarios-grid stagger">
+
+        <div class="comentario-card">
+            <div class="comentario-ig-header">
+                <div class="comentario-avatar">L</div>
+                <div>
+                    <div class="comentario-user">@libercastro</div>
+                    <div class="comentario-handle">Seguidora en Instagram</div>
+                </div>
+                <div class="comentario-ig-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    Instagram
+                </div>
+            </div>
+            <p class="comentario-texto">"Me encanta el top...!"</p>
+            <div class="comentario-likes">❤️ Me gusta · Comentario real</div>
+        </div>
+
+        <div class="comentario-card">
+            <div class="comentario-ig-header">
+                <div class="comentario-avatar">L</div>
+                <div>
+                    <div class="comentario-user">@libercastro</div>
+                    <div class="comentario-handle">Seguidora en Instagram</div>
+                </div>
+                <div class="comentario-ig-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    Instagram
+                </div>
+            </div>
+            <p class="comentario-texto">"Que precios..!!!🙈 muyyyy barato🤗"</p>
+            <div class="comentario-likes">❤️ Me gusta · Comentario real</div>
+        </div>
+
+        <div class="comentario-card">
+            <div class="comentario-ig-header">
+                <div class="comentario-avatar" style="background:linear-gradient(135deg,#FF8FA3,#880E4F);">L</div>
+                <div>
+                    <div class="comentario-user">@lalaadgramajo</div>
+                    <div class="comentario-handle">Seguidora en Instagram</div>
+                </div>
+                <div class="comentario-ig-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    Instagram
+                </div>
+            </div>
+            <p class="comentario-texto">"Hola, ¿a dónde puedo ver el sport?"</p>
+            <div class="comentario-likes">❤️ Me gusta · Comentario real</div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+        <a href="https://www.instagram.com/suriapopup/" target="_blank" class="btn-outline">Ver más comentarios en Instagram →</a>
+    </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto">
+    <div class="contacto-grid">
+        <div class="contacto-info reveal-left">
+            <span class="section-label">Hablemos</span>
+            <h2>¿Tenés alguna<br><em style="font-style:italic;color:var(--coral);">consulta?</em></h2>
+            <p>Escribinos por Instagram o por email. Respondemos a todas las consultas sobre tallas, disponibilidad, envíos y cualquier cosa que necesites.</p>
+            <div class="contacto-links">
+                <a href="mailto:Lucianatoledo18@gmail.com" class="contacto-link">
+                    <div class="link-icon">✉️</div>
+                    Lucianatoledo18@gmail.com
+                </a>
+                <a href="https://www.instagram.com/suriapopup/" target="_blank" class="contacto-link">
+                    <div class="link-icon">📷</div>
+                    @suriapopup en Instagram
+                </a>
+            </div>
+        </div>
+        <div class="contacto-form reveal-right">
+            <h3>Envianos un mensaje</h3>
+            <div class="form-group">
+                <label>Tu nombre</label>
+                <input type="text" placeholder="¿Cómo te llamás?">
+            </div>
+            <div class="form-group">
+                <label>Tu email</label>
+                <input type="email" placeholder="tu@email.com">
+            </div>
+            <div class="form-group">
+                <label>Mensaje</label>
+                <textarea placeholder="Consultas sobre tallas, disponibilidad, envíos..."></textarea>
+            </div>
+            <button class="btn-primary" style="width:100%;padding:1rem;font-size:0.95rem;" onclick="handleForm(this)">
+                Enviar mensaje →
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">SURIA</div>
+        <ul class="footer-nav">
+            <li><a href="#sobre">Nosotras</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#coleccion">Colección</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/suriapopup/" target="_blank" class="social-btn" title="Instagram">📷</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p class="footer-copy">© 2026 SURIA Ropa Femenina · Todos los derechos reservados.</p>
+        <p class="footer-ig">Seguinos en <a href="https://www.instagram.com/suriapopup/" target="_blank">@suriapopup</a></p>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Profile image fallback
+    const profileImg = document.getElementById('profile-img');
+    profileImg.onerror = function() {
+        this.style.display = 'none';
+        document.getElementById('profile-initials').style.display = 'flex';
+    };
+
+    // Mini grid in IG card
+    const miniGrid = document.getElementById('mini-grid');
+    const miniGradients = [
+        'linear-gradient(135deg,#FFD6E0,#FF8FA3)',
+        'linear-gradient(135deg,#FF8FA3,#FF4B6E)',
+        'linear-gradient(135deg,#FF4B6E,#C2185B)',
+        'linear-gradient(135deg,#FFB3C6,#FF4B6E)',
+        'linear-gradient(135deg,#C2185B,#880E4F)',
+        'linear-gradient(135deg,#FF8FA3,#C2185B)',
+    ];
+    const miniEmojis = ['👗','💕','✨','👠','💜','🌸'];
+    for (let i = 1; i <= 9; i++) {
+        const post = document.createElement('div');
+        post.className = 'ig-mini-post';
+        const img = document.createElement('img');
+        img.src = `assets/instagram/post-${i}.jpg`;
+        img.alt = `Post ${i}`;
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+        const ph = document.createElement('div');
+        ph.className = 'ig-mini-placeholder';
+        ph.style.cssText = `background:${miniGradients[i-1]};display:none;`;
+        ph.innerHTML = `<span style="font-size:1.4rem;">${miniEmojis[i-1]}</span>`;
+        img.onerror = function() { this.style.display='none'; ph.style.display='flex'; };
+        post.appendChild(img); post.appendChild(ph);
+        miniGrid.appendChild(post);
+    }
+
+    // Gallery grid
+    const galleryGrid = document.getElementById('gallery-grid');
+    const galleryGrads = [
+        'linear-gradient(135deg,#FFB3C6,#FF4B6E)',
+        'linear-gradient(135deg,#FF4B6E,#C2185B)',
+        'linear-gradient(135deg,#C2185B,#880E4F)',
+        'linear-gradient(135deg,#FFD6E0,#FF8FA3)',
+        'linear-gradient(135deg,#FF8FA3,#FF4B6E)',
+        'linear-gradient(135deg,#880E4F,#C2185B)',
+        'linear-gradient(135deg,#FFB3C6,#C2185B)',
+        'linear-gradient(135deg,#FF4B6E,#880E4F)',
+        'linear-gradient(135deg,#FFD6E0,#C2185B)',
+    ];
+    const galleryLabels = ['Nueva llegada','Look del día','Favorita','Estilo propio','Colección','Imprescindible','Tendencia','Favorita 2','Esencial'];
+    for (let i = 1; i <= 9; i++) {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        const img = document.createElement('img');
+        img.src = `assets/instagram/post-${i}.jpg`;
+        img.alt = `Look ${i}`;
+        const ov = document.createElement('div');
+        ov.className = 'gallery-overlay';
+        ov.innerHTML = `<span>${galleryLabels[i-1]}</span>`;
+        const ph = document.createElement('div');
+        ph.className = 'gallery-placeholder';
+        ph.style.cssText = `background:${galleryGrads[i-1]};display:none;`;
+        ph.innerHTML = `<svg viewBox="0 0 24 24" fill="white"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><span>post-${i}.jpg</span>`;
+        img.onerror = function() { this.style.display='none'; ph.style.display='flex'; };
+        item.appendChild(img); item.appendChild(ov); item.appendChild(ph);
+        galleryGrid.appendChild(item);
+    }
+
+    // Intersection Observer
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el => obs.observe(el));
+
+    // Parallax subtle scroll
+    window.addEventListener('scroll', () => {
+        const b = document.querySelector('.parallax-banner');
+        if (!b) return;
+        const rect = b.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * 0.07;
+        b.style.backgroundPositionY = `calc(50% + ${offset}px)`;
+    });
+
+    // Form handler
+    function handleForm(btn) {
+        const f = btn.closest('.contacto-form');
+        const name = f.querySelector('input[type=text]').value.trim();
+        const email = f.querySelector('input[type=email]').value.trim();
+        const msg = f.querySelector('textarea').value.trim();
+        if (!name || !email || !msg) {
+            btn.textContent = '⚠️ Completá todos los campos';
+            setTimeout(() => { btn.textContent = 'Enviar mensaje →'; }, 2200);
+            return;
+        }
+        window.location.href = `mailto:Lucianatoledo18@gmail.com?subject=Consulta de ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nEmail de contacto: ' + email)}`;
+    }
+</script>
+</body>
+</html>
